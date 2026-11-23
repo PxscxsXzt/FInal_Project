@@ -5,6 +5,7 @@ import { USERS } from '../data/mockData';
 export default function LoginPage() {
   const { switchUserRole } = useAuth();
   const [selectedUser, setSelectedUser] = useState(USERS[0].username);
+  const [password, setPassword] = useState('');
   const [isRegistering, setIsRegistering] = useState(false);
 
   const handleLogin = (e) => {
@@ -44,7 +45,7 @@ export default function LoginPage() {
           </form>
         ) : (
           <form onSubmit={handleLogin}>
-            <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+            <div className="form-group" style={{ marginBottom: '1rem' }}>
               <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>เลือกบทบาทผู้ใช้งาน (Role Demo)</label>
               <select 
                 className="form-control"
@@ -56,6 +57,19 @@ export default function LoginPage() {
                   <option key={u.username} value={u.username}>{u.name} - {u.role}</option>
                 ))}
               </select>
+            </div>
+            
+            <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>รหัสผ่าน</label>
+              <input 
+                type="password" 
+                required 
+                className="form-control" 
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #ddd', boxSizing: 'border-box' }} 
+                placeholder="กรอกรหัสผ่าน (Demo: ใส่อะไรก็ได้)" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
             
             <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: 'none', background: '#007bff', color: 'white', fontWeight: '600', cursor: 'pointer' }}>
