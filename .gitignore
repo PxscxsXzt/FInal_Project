@@ -3,3 +3,14 @@ dist
 .env
 .DS_Store
 .github/
+
+# Document & media files
+*.docx
+*.pdf
+*.xlsx
+*.jpg
+*.drawio
+*.png
+!public/**/*.png
+!src/assets/**/*.png
+~$*
