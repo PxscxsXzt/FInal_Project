@@ -89,7 +89,7 @@ export default function DispensePage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">💉 การจ่ายวัคซีนให้ผู้ป่วย (Hospital Patient Dispense)</h1>
+          <h1 className="page-title">การจ่ายวัคซีนให้ผู้ป่วย (Hospital Patient Dispense)</h1>
           <p className="page-subtitle">บันทึกการจ่ายวัคซีนตามสั่งแพทย์ (Rx Order), ตรวจสอบทะเบียนผู้ป่วย HN/สิทธิ์รักษา และตัดจ่าย FEFO อัตโนมัติ</p>
         </div>
       </div>
@@ -123,12 +123,9 @@ export default function DispensePage() {
                     value={hnInput}
                     onChange={(e) => setHnInput(e.target.value)}
                     list="patient-datalist"
-                    style={{ paddingRight: '30px' }}
+                    style={{}}
                     required
                   />
-                  <span style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5, pointerEvents: 'none' }}>
-                    🔍
-                  </span>
                   <datalist id="patient-datalist">
                     {PATIENT_REGISTRY.map(p => (
                       <option key={p.hn} value={p.hn}>{p.name} ({p.age})</option>
@@ -195,9 +192,9 @@ export default function DispensePage() {
             </thead>
             <tbody>
               {dispenseOnlyRecords.slice().reverse().map(rec => {
-                const vacc = VACCINES.find(v => v.id === rec.vaccine_id) || {};
-                const dept = DEPARTMENTS.find(d => d.id === rec.dept) || {};
-                const nurse = USERS.find(u => u.id === rec.nurse) || {};
+                const vacc = VACCINES.find(v => v.id === rec.vaccine_id) || ({} as any);
+                const dept = DEPARTMENTS.find(d => d.id === rec.dept) || ({} as any);
+                const nurse = USERS.find(u => u.id === rec.nurse) || ({} as any);
                 const patient = PATIENT_REGISTRY.find(p => p.hn === rec.patient_hn);
 
                 return (
@@ -227,7 +224,7 @@ export default function DispensePage() {
                         style={{ padding: '3px 8px', fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                         title="คลิกเพื่อดู QR Code และพิมพ์ใบยืนยัน"
                       >
-                        📱 QR Code
+                        QR Code
                       </button>
                     </td>
                   </tr>
@@ -244,7 +241,7 @@ export default function DispensePage() {
           <div className="modal-card" style={{ maxWidth: '580px', width: '92%' }}>
             <div className="modal-header">
               <h3 className="modal-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span>📱</span> ใบยืนยันการตัดจ่ายวัคซีน (Vaccine Dispense QR)
+                ใบยืนยันการตัดจ่ายวัคซีน (Vaccine Dispense QR)
               </h3>
               <button
                 className="modal-close"

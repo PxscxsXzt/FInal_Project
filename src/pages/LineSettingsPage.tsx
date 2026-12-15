@@ -23,7 +23,7 @@ export default function LineSettingsPage() {
     setBotStatus('testing');
     setTimeout(() => {
       dispatchLineAlert(
-        '🧪 [TEST ALERT] ทดสอบระบบแจ้งเตือน LINE Messaging API',
+        '[TEST ALERT] ทดสอบระบบแจ้งเตือน LINE Messaging API',
         'ระบบส่งข้อความทดสอบจาก VCCM Cold Chain IoT Monitor • เชื่อมต่อสำเร็จผ่าน Channel ID',
         'info'
       );
@@ -52,7 +52,7 @@ export default function LineSettingsPage() {
           <div className="card-header">
             <h3 className="card-title"> LINE Developer Messaging API Configuration</h3>
             <span className={`status-badge ${botStatus === 'connected' ? 'success' : botStatus === 'testing' ? 'warning' : 'danger'}`}>
-              {botStatus === 'connected' ? '🟢 เชื่อมต่อแล้ว (Connected)' : botStatus === 'testing' ? '🟡 กำลังทดสอบ...' : '🔴 ยังไม่เชื่อมต่อ'}
+              {botStatus === 'connected' ? 'เชื่อมต่อแล้ว (Connected)' : botStatus === 'testing' ? 'กำลังทดสอบ...' : 'ยังไม่เชื่อมต่อ'}
             </span>
           </div>
 

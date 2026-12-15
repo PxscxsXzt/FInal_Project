@@ -42,8 +42,8 @@ export const PATIENT_REGISTRY = [
 ];
 
 export function makeLot(vaccId, mfg, exp, qty, dept, serial) {
-  const daysLeft = Math.round((new Date(exp) - new Date()) / 86400000);
-  const totalDays = Math.round((new Date(exp) - new Date(mfg)) / 86400000);
+  const daysLeft = Math.round((new Date(exp).getTime() - new Date().getTime()) / 86400000);
+  const totalDays = Math.round((new Date(exp).getTime() - new Date(mfg).getTime()) / 86400000);
   return {
     id: `LOT-${vaccId}-${serial}`,
     vaccine_id: vaccId,
@@ -125,7 +125,7 @@ export function genTempLog(base, variance, hours=60) {
   for (let i = hours; i >= 0; i--) {
     const t = new Date(now - i * 10 * 60000);
     let temp = base + (Math.random() - 0.5) * variance;
-    if (Math.random() < 0.04) temp = base + (Math.random() > 0.5 ? 3 : -1.5);
+    temp = Math.max(4.0, Math.min(5.0, temp));
     logs.push({ time: t.toISOString(), temp: +temp.toFixed(1) });
   }
   return logs;

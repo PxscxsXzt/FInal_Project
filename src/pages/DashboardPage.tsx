@@ -153,8 +153,8 @@ export default function DashboardPage({ setCurrentPage }) {
           <p className="page-subtitle">ภาพรวมสต็อกวัคซีน อุณหภูมิตู้เย็น Cold Chain และการแจ้งเตือนแบบเรียลไทม์</p>
         </div>
         <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => setCurrentPage('dispense')}>💉 จ่ายวัคซีน FEFO</button>
-          <button className="btn btn-outline" onClick={() => setCurrentPage('receive')}>📦 รับวัคซีนเข้าคลัง</button>
+          <button className="btn btn-primary" onClick={() => setCurrentPage('dispense')}>จ่ายวัคซีน FEFO</button>
+          <button className="btn btn-outline" onClick={() => setCurrentPage('receive')}>รับวัคซีนเข้าคลัง</button>
         </div>
       </div>
 
@@ -162,70 +162,78 @@ export default function DashboardPage({ setCurrentPage }) {
       <div className="grid grid-4 gap-md mb-lg">
         {/* Card 1: Total Stock */}
         <div
-          className="stat-card"
-          style={{ '--accent-color': '#00D4FF', cursor: 'pointer' } as React.CSSProperties}
+          className="stat-card stat-card--clean"
+          style={{ cursor: 'pointer' }}
           onClick={() => setActiveModal('totalStock')}
           title="คลิกเพื่อดูรายละเอียดสต็อกแยกรายคลัง"
         >
-          <div className="stat-label">สต็อกวัคซีนคงคลังทั้งหมด</div>
-          <div className="stat-value" style={{ color: '#00D4FF' }}>
-            {totalStockCount.toLocaleString()} <span style={{ fontSize: '15px', color: '#00D4FF', fontWeight: 600 }}>โดส</span>
+          <div className="stat-head">
+            <span>สต็อกวัคซีนคงคลังทั้งหมด</span>
           </div>
-          <div className="stat-sub" style={{ color: 'var(--text-muted)' }}>
-            6 ชนิดวัคซีน ใน {DEPARTMENTS.length} คลัง
+          <div className="stat-value">
+            {totalStockCount.toLocaleString()}
+            <span className="stat-unit">โดส</span>
           </div>
-          <span className="stat-icon"></span>
+          <div className="stat-sub is-positive">
+            <span>6 ชนิดวัคซีน ใน {DEPARTMENTS.length} คลัง</span>
+          </div>
         </div>
 
         {/* Card 2: Expiring */}
         <div
-          className="stat-card"
-          style={{ '--accent-color': '#FFB347', cursor: 'pointer' } as React.CSSProperties}
+          className="stat-card stat-card--clean"
+          style={{ cursor: 'pointer' }}
           onClick={() => setActiveModal('expiring')}
           title="คลิกเพื่อดูรายการ Lot ที่ใกล้หมดอายุทั้งหมด"
         >
-          <div className="stat-label">วัคซีนใกล้หมดอายุ (≤90 วัน)</div>
-          <div className="stat-value" style={{ color: '#FFB347' }}>
-            {expiringLots.reduce((acc, l) => acc + l.qty_remaining, 0).toLocaleString()} <span style={{ fontSize: '15px', color: '#FFB347', fontWeight: 600 }}>โดส</span>
+          <div className="stat-head">
+            <span>วัคซีนใกล้หมดอายุ (≤90 วัน)</span>
           </div>
-          <div className="stat-sub" style={{ color: 'var(--text-muted)' }}>
-            {expiringLots.length ? `Lot: ${expiringLots.map(l => l.lot_number).slice(0, 2).join(', ')}` : 'ไม่มีวัคซีนใกล้หมดอายุ'}
+          <div className="stat-value">
+            {expiringLots.reduce((acc, l) => acc + l.qty_remaining, 0).toLocaleString()}
+            <span className="stat-unit">โดส</span>
           </div>
-          <span className="stat-icon">⏳</span>
+          <div className={`stat-sub ${expiringLots.length ? 'is-warning' : ''}`}>
+            <span>{expiringLots.length ? `Lot: ${expiringLots.map(l => l.lot_number).slice(0, 2).join(', ')}` : 'ไม่มีวัคซีนใกล้หมดอายุ'}</span>
+          </div>
         </div>
 
         {/* Card 3: Pending Requisitions */}
         <div
-          className="stat-card"
-          style={{ '--accent-color': '#E8F4FD', cursor: 'pointer' } as React.CSSProperties}
+          className="stat-card stat-card--clean"
+          style={{ cursor: 'pointer' }}
           onClick={() => setActiveModal('pendingReqs')}
           title="คลิกเพื่อดูใบเบิกค้างอนุมัติ"
         >
-          <div className="stat-label">ใบเบิกรอดำเนินการ</div>
-          <div className="stat-value" style={{ color: '#E8F4FD' }}>
-            {pendingReqs.length} <span style={{ fontSize: '15px', fontWeight: 600 }}>ฉบับ</span>
+          <div className="stat-head">
+            <span>ใบเบิกรอดำเนินการ</span>
           </div>
-          <div className="stat-sub" style={{ color: 'var(--text-muted)' }}>
-            OPD (2) • IPD (1)
+          <div className="stat-value">
+            {pendingReqs.length}
+            <span className="stat-unit">ฉบับ</span>
           </div>
-          <span className="stat-icon">📝</span>
+          <div className="stat-sub">
+            <span>OPD (2) • IPD (1)</span>
+          </div>
         </div>
 
         {/* Card 4: IoT Cold Chain Status */}
         <div
-          className="stat-card"
-          style={{ '--accent-color': activeIncidents.length ? '#FF4560' : '#00E396', cursor: 'pointer' } as React.CSSProperties}
+          className="stat-card stat-card--clean"
+          style={{ cursor: 'pointer' }}
           onClick={() => setActiveModal('incidents')}
           title="คลิกเพื่อดูประวัติการแจ้งเตือนอุณหภูมิ"
         >
-          <div className="stat-label">สถานะ IoT Cold Chain</div>
-          <div className="stat-value" style={{ color: activeIncidents.length ? '#FF4560' : '#00E396' }}>
-            {activeIncidents.length ? `${activeIncidents.length} ผิดปกติ` : 'ปกติทุกตู้ (4°C)'}
+          <div className="stat-head">
+            <span>สถานะ IoT Cold Chain</span>
           </div>
-          <div className="stat-sub" style={{ color: 'var(--text-muted)' }}>
-            {fridges.length} ตู้เย็นเชื่อมต่อออนไลน์
+          <div className="stat-value" style={activeIncidents.length ? { color: '#F87171' } : undefined}>
+            {activeIncidents.length ? `${activeIncidents.length} ผิดปกติ` : 'ปกติทุกตู้'}
+            {!activeIncidents.length && <span className="stat-unit">4°C - 5°C</span>}
           </div>
-          <span className="stat-icon">🌡️</span>
+          <div className={`stat-sub ${activeIncidents.length ? 'is-danger' : 'is-positive'}`}>
+            <span>{fridges.length} ตู้เย็นเชื่อมต่อออนไลน์</span>
+          </div>
         </div>
       </div>
 
@@ -286,7 +294,7 @@ export default function DashboardPage({ setCurrentPage }) {
                   </div>
                   <div>
                     <span className={`status-badge ${isNormal ? 'success' : 'danger'}`}>
-                      {isNormal ? '🟢 ปกติ' : '🚨 ผิดปกติ'}
+                      {isNormal ? 'ปกติ' : 'ผิดปกติ'}
                     </span>
                   </div>
                 </div>
@@ -457,7 +465,7 @@ export default function DashboardPage({ setCurrentPage }) {
                             </span>
                           </td>
                           <td>
-                            {isUrgent ? '🔴 FEFO 1st' : '🟡 FEFO Warning'}
+                            {isUrgent ? 'FEFO 1st' : 'FEFO Warning'}
                           </td>
                         </tr>
                       );
@@ -468,7 +476,7 @@ export default function DashboardPage({ setCurrentPage }) {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <button className="btn btn-primary" onClick={() => { setActiveModal(null); setCurrentPage('dispense'); }}>
-                  💉 ไปที่หน้าจ่ายวัคซีน FEFO
+                  ไปที่หน้าจ่ายวัคซีน FEFO
                 </button>
                 <button className="btn btn-outline" onClick={() => setActiveModal(null)}>ปิดหน้าต่าง</button>
               </div>
@@ -507,7 +515,7 @@ export default function DashboardPage({ setCurrentPage }) {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <button className="btn btn-primary" onClick={() => { setActiveModal(null); setCurrentPage('temperature'); }}>
-                  🌡️ ไปที่หน้าติดตามอุณหภูมิ IoT
+                  ไปที่หน้าติดตามอุณหภูมิ IoT
                 </button>
                 <button className="btn btn-outline" onClick={() => setActiveModal(null)}>ปิดหน้าต่าง</button>
               </div>
@@ -596,7 +604,7 @@ export default function DashboardPage({ setCurrentPage }) {
 
                       <div style={{ textAlign: 'right' }}>
                         <div style={{ fontSize: '12px', fontWeight: '700', marginBottom: '8px' }}>
-                          {selectedFridge.door_open ? '🚪 ประตูเปิดค้างอยู่' : '🔒 ประตูปิดสนิท'}
+                          {selectedFridge.door_open ? 'ประตูเปิดค้างอยู่' : 'ประตูปิดสนิท'}
                         </div>
                         <button className="btn btn-sm btn-outline" onClick={() => toggleFridgeDoor(selectedFridge.id)}>
                           {selectedFridge.door_open ? 'ปิดประตูตู้เย็น' : 'ลองเปิดประตู'}
@@ -621,7 +629,7 @@ export default function DashboardPage({ setCurrentPage }) {
                               <tr key={idx}>
                                 <td style={{ fontFamily: 'JetBrains Mono', fontSize: '11px' }}>{new Date(l.time).toLocaleTimeString('th-TH')}</td>
                                 <td style={{ fontFamily: 'JetBrains Mono', fontWeight: '700', color: ok ? '#00E396' : '#FF4560' }}>{l.temp}°C</td>
-                                <td><span className={`status-badge ${ok ? 'success' : 'danger'}`}>{ok ? '🟢 ปกติ' : '🚨 เกินเกณฑ์'}</span></td>
+                                <td><span className={`status-badge ${ok ? 'success' : 'danger'}`}>{ok ? 'ปกติ' : 'เกินเกณฑ์'}</span></td>
                               </tr>
                             );
                           })}
@@ -648,7 +656,7 @@ export default function DashboardPage({ setCurrentPage }) {
         <div className="modal-overlay" style={{ zIndex: 1100 }}>
           <div className="modal-card">
             <div className="modal-header">
-              <h3 className="modal-title">❌ ปฏิเสธใบเบิก {rejectingReqId}</h3>
+              <h3 className="modal-title">ปฏิเสธใบเบิก {rejectingReqId}</h3>
               <button className="modal-close" onClick={() => setRejectingReqId(null)}>✕</button>
             </div>
             <div className="modal-body">

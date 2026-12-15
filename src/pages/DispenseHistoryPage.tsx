@@ -195,9 +195,9 @@ export default function DispenseHistoryPage() {
                 </tr>
               ) : (
                 filteredRecords.map((rec: any) => {
-                  const vacc = VACCINES.find(v => v.id === rec.vaccine_id) || {};
-                  const dept = DEPARTMENTS.find(d => d.id === rec.dept) || {};
-                  const nurse = USERS.find(u => u.id === rec.nurse) || {};
+                  const vacc = VACCINES.find(v => v.id === rec.vaccine_id) || ({} as any);
+                  const dept = DEPARTMENTS.find(d => d.id === rec.dept) || ({} as any);
+                  const nurse = USERS.find(u => u.id === rec.nurse) || ({} as any);
                   const patient = rec.patient_hn ? PATIENT_REGISTRY.find(p => p.hn === rec.patient_hn) : null;
 
                   const isDispense = rec.recordType === 'dispense';
@@ -274,7 +274,7 @@ export default function DispenseHistoryPage() {
                             style={{ padding: '3px 8px', fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                             title="คลิกเพื่อดู QR Code และพิมพ์ใบยืนยัน"
                           >
-                            📱 QR Code
+                            QR Code
                           </button>
                         ) : (
                           <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>-</span>
@@ -295,7 +295,7 @@ export default function DispenseHistoryPage() {
           <div className="modal-card" style={{ maxWidth: '580px', width: '92%' }}>
             <div className="modal-header">
               <h3 className="modal-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span>📱</span> ใบยืนยันการตัดจ่ายวัคซีน (Vaccine Dispense QR)
+                ใบยืนยันการตัดจ่ายวัคซีน (Vaccine Dispense QR)
               </h3>
               <button
                 className="modal-close"

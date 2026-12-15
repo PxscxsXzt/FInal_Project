@@ -3,7 +3,7 @@ import { useVccm } from '../context/VccmContext';
 import { DEPARTMENTS } from '../data/mockData';
 
 export default function TemperatureMonitoringPage() {
-  const { fridges, tempLogs, toggleFridgeDoor, triggerExcursionTest } = useVccm();
+  const { fridges, tempLogs, toggleFridgeDoor } = useVccm();
 
   return (
     <div>
@@ -20,45 +20,131 @@ export default function TemperatureMonitoringPage() {
           const logs = tempLogs[f.id] || [];
           const currentTemp = logs.length ? logs[logs.length - 1].temp : null;
           const isNormal = currentTemp !== null && currentTemp >= 2 && currentTemp <= 8;
-          const deptObj = DEPARTMENTS.find(d => d.id === f.dept) || {};
+          const deptObj = DEPARTMENTS.find(d => d.id === f.dept) || ({} as any);
 
           return (
-            <div key={f.id} className="card" style={{ borderTop: `3px solid ${isNormal ? '#00E396' : '#FF4560'}` }}>
-              <div className="card-header">
+            <div
+              key={f.id}
+              className="stat-card stat-card--clean"
+              style={{
+                borderColor: !isNormal ? 'rgba(248, 113, 113, 0.35)' : undefined,
+                padding: '20px 22px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', marginBottom: '18px' }}>
                 <div>
-                  <h3 className="card-title">{f.name} ({f.name_en})</h3>
-                  <span className="tag" style={{ background: `${deptObj.color}20`, color: deptObj.color }}>{deptObj.name}</span>
+                  <div style={{ marginBottom: '6px' }}>
+                    <h3 style={{ fontSize: '14px', fontWeight: 600, color: '#F1F5F9', margin: 0 }}>{f.name}</h3>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '12px', color: '#64748B' }}>{f.name_en}</span>
+                    {deptObj.name && (
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 500,
+                          color: '#94A3B8',
+                          background: 'rgba(255, 255, 255, 0.04)',
+                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          borderRadius: '6px',
+                          padding: '2px 8px',
+                        }}
+                      >
+                        {deptObj.name}
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <span className={`status-badge ${isNormal ? 'success' : 'danger'}`}>
-                  {isNormal ? '🟢 Cold Chain Normal' : '🚨 TEMP ALERT!'}
+
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    fontSize: '11.5px',
+                    fontWeight: 500,
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    whiteSpace: 'nowrap',
+                    background: isNormal ? 'rgba(74, 222, 128, 0.08)' : 'rgba(248, 113, 113, 0.12)',
+                    border: `1px solid ${isNormal ? 'rgba(74, 222, 128, 0.2)' : 'rgba(248, 113, 113, 0.28)'}`,
+                    color: isNormal ? '#4ADE80' : '#F87171',
+                  }}
+                >
+                  {isNormal ? 'Cold Chain Normal' : 'Temp Alert'}
                 </span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: '16px 0' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-end',
+                  justifyContent: 'space-between',
+                  gap: '16px',
+                  paddingTop: '14px',
+                  borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                }}
+              >
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>อุณหภูมิปัจจุบัน</div>
-                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '38px', fontWeight: '800', color: isNormal ? '#00E396' : '#FF4560' }}>
-                    {currentTemp !== null ? `${currentTemp.toFixed(1)}°C` : 'N/A'}
+                  <div style={{ fontSize: '11.5px', color: '#64748B', fontWeight: 500, marginBottom: '6px' }}>
+                    อุณหภูมิปัจจุบัน
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>ช่วงมาตรฐาน: 2.0°C - 8.0°C</div>
+                  <div
+                    style={{
+                      fontFamily: "'Inter', 'JetBrains Mono', sans-serif",
+                      fontVariantNumeric: 'tabular-nums',
+                      fontSize: '34px',
+                      fontWeight: 700,
+                      letterSpacing: '-0.02em',
+                      lineHeight: 1.1,
+                      color: isNormal ? '#F8FAFC' : '#F87171',
+                      display: 'flex',
+                      alignItems: 'baseline',
+                      gap: '4px',
+                    }}
+                  >
+                    {currentTemp !== null ? (
+                      <>
+                        <span>{currentTemp.toFixed(1)}</span>
+                        <span style={{ fontSize: '16px', fontWeight: 500, color: '#64748B' }}>°C</span>
+                      </>
+                    ) : (
+                      'N/A'
+                    )}
+                  </div>
+                  <div style={{ fontSize: '11.5px', color: '#64748B', marginTop: '8px' }}>
+                    ช่วงมาตรฐาน 2.0°C – 8.0°C
+                  </div>
                 </div>
 
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>สถานะประตู</div>
-                  <div style={{ fontSize: '18px', fontWeight: '700', marginTop: '4px' }}>
-                    {f.door_open ? (
-                      <span style={{ color: '#FFB347' }}>ประตูเปิดค้างอยู่</span>
-                    ) : (
-                      <span style={{ color: '#00E396' }}>ประตูปิดสนิท</span>
-                    )}
+                  <div style={{ fontSize: '11.5px', color: '#64748B', fontWeight: 500, marginBottom: '4px' }}>
+                    สถานะประตู
                   </div>
-                  <button
-                    className="btn btn-sm btn-outline"
-                    style={{ marginTop: '8px' }}
-                    onClick={() => toggleFridgeDoor(f.id)}
+                  <div
+                    style={{
+                      fontSize: '13.5px',
+                      fontWeight: 600,
+                      color: f.door_open ? '#FBBF24' : '#E2E8F0',
+                    }}
                   >
-                    {f.door_open ? 'ปิดประตู' : 'ลองเปิดประตู'}
-                  </button>
+                    {f.door_open ? 'ประตูเปิดค้างอยู่' : 'ประตูปิดสนิท'}
+                  </div>
+                  <div style={{ marginTop: '10px' }}>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline"
+                      style={{
+                        borderColor: 'rgba(255, 255, 255, 0.12)',
+                        color: '#CBD5E1',
+                        fontSize: '12px',
+                        fontWeight: 500,
+                        padding: '6px 12px',
+                      }}
+                      onClick={() => toggleFridgeDoor(f.id)}
+                    >
+                      {f.door_open ? 'ปิดประตู' : 'ลองเปิดประตู'}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

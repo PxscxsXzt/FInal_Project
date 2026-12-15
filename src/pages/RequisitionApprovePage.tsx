@@ -50,8 +50,8 @@ export default function RequisitionApprovePage() {
             </thead>
             <tbody>
               {requisitions.map(req => {
-                const deptObj = DEPARTMENTS.find(d => d.id === req.dept) || {};
-                const userObj = USERS.find(u => u.id === req.created_by) || {};
+                const deptObj = DEPARTMENTS.find(d => d.id === req.dept) || ({} as any);
+                const userObj = USERS.find(u => u.id === req.created_by) || ({} as any);
                 const isPending = req.status === 'pending';
                 const isApproved = req.status === 'approved';
 
@@ -67,7 +67,7 @@ export default function RequisitionApprovePage() {
                     <td>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                         {req.items.map((i, idx) => {
-                          const vObj = VACCINES.find(v => v.id === i.vaccine_id) || {};
+                          const vObj = VACCINES.find(v => v.id === i.vaccine_id) || ({} as any);
                           return (
                             <span key={idx} style={{ fontSize: '12px' }}>
                               • <strong>{vObj.name || i.vaccine_id}</strong>: {i.qty_requested} {vObj.unit || 'dose'}
@@ -80,7 +80,7 @@ export default function RequisitionApprovePage() {
                     <td style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{new Date(req.created_at).toLocaleString('th-TH')}</td>
                     <td>
                       <span className={`status-badge ${isApproved ? 'success' : isPending ? 'warning' : 'danger'}`}>
-                        {isApproved ? '✅ อนุมัติแล้ว' : isPending ? '⏳ รอดำเนินการ' : '❌ ปฏิเสธ'}
+                        {isApproved ? 'อนุมัติแล้ว' : isPending ? 'รอดำเนินการ' : 'ปฏิเสธ'}
                       </span>
                     </td>
                     <td>
@@ -110,7 +110,7 @@ export default function RequisitionApprovePage() {
         <div className="modal-overlay">
           <div className="modal-card">
             <div className="modal-header">
-              <h3 className="modal-title">❌ ปฏิเสธใบเบิก {rejectingReqId}</h3>
+              <h3 className="modal-title">ปฏิเสธใบเบิก {rejectingReqId}</h3>
               <button className="modal-close" onClick={() => setRejectingReqId(null)}>✕</button>
             </div>
             <div className="modal-body">

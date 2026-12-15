@@ -120,9 +120,9 @@ export default function WastagePage() {
                 </tr>
               ) : (
                 wastageRecords.slice().reverse().map(rec => {
-                  const vacc = VACCINES.find(v => v.id === rec.vaccine_id) || {};
-                  const dept = DEPARTMENTS.find(d => d.id === rec.dept) || {};
-                  const nurse = USERS.find(u => u.id === rec.nurse) || {};
+                  const vacc = VACCINES.find(v => v.id === rec.vaccine_id) || ({} as any);
+                  const dept = DEPARTMENTS.find(d => d.id === rec.dept) || ({} as any);
+                  const nurse = USERS.find(u => u.id === rec.nurse) || ({} as any);
 
                   return (
                     <tr key={rec.id}>

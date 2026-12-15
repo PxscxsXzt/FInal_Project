@@ -146,14 +146,15 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
           <button
             onClick={() => setShowSettings(!showSettings)}
             style={{
-              background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer',
+              background: 'none', border: '1px solid var(--border)', borderRadius: '6px',
+              padding: '4px 8px', fontSize: '11px', fontWeight: 600, cursor: 'pointer',
               color: showSettings ? 'var(--primary)' : 'var(--text-secondary)',
               transition: 'color 0.2s',
               transform: 'translateY(12px)'
             }}
             title="ตั้งค่า & รายงาน"
           >
-            ⚙️
+            ตั้งค่า
           </button>
         </div>
 

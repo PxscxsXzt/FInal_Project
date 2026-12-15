@@ -43,8 +43,8 @@ export default function TemperatureHistoryPage() {
             onChange={(e) => setStatusFilter(e.target.value)}
           >
             <option value="all">ทุกสถานะอุณหภูมิ</option>
-            <option value="normal">🟢 ปกติ (2-8°C)</option>
-            <option value="abnormal">🚨 ผิดปกติ (Excursion)</option>
+            <option value="normal">ปกติ (2-8°C)</option>
+            <option value="abnormal">ผิดปกติ (Excursion)</option>
           </select>
         </div>
       </div>
@@ -63,7 +63,7 @@ export default function TemperatureHistoryPage() {
             <tbody>
               {logs.length === 0 ? (
                 <tr>
-                  <td colSpan="4" style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)' }}>
+                  <td colSpan={4} style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)' }}>
                     ไม่พบข้อมูลที่ตรงกับเงื่อนไข
                   </td>
                 </tr>
@@ -81,7 +81,7 @@ export default function TemperatureHistoryPage() {
                       </td>
                       <td>
                         <span className={`status-badge ${isNormal ? 'success' : 'danger'}`}>
-                          {isNormal ? '🟢 ปกติ' : '🚨 ผิดปกติ (Excursion)'}
+                          {isNormal ? 'ปกติ' : 'ผิดปกติ (Excursion)'}
                         </span>
                       </td>
                     </tr>

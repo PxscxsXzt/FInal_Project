@@ -185,7 +185,7 @@ export default function MainInventoryPage({ setCurrentPage }) {
                         </td>
                         <td>
                           <span className={`status-badge ${isUrgent ? 'danger' : isWarn ? 'warning' : 'success'}`}>
-                            {isUrgent ? '🔴 FEFO 1st' : isWarn ? '🟡 ใกล้หมดอายุ' : '🟢 ปกติ'}
+                            {isUrgent ? 'FEFO 1st' : isWarn ? 'ใกล้หมดอายุ' : 'ปกติ'}
                           </span>
                         </td>
                       </tr>
@@ -208,7 +208,7 @@ export default function MainInventoryPage({ setCurrentPage }) {
           <p className="page-subtitle">รายการวัคซีนทั้งหมด</p>
         </div>
         <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => setCurrentPage('receive')}>📦 รับวัคซีนเข้าคลังหลัก</button>
+          <button className="btn btn-primary" onClick={() => setCurrentPage('receive')}>รับวัคซีนเข้าคลังหลัก</button>
         </div>
       </div>
 
@@ -319,7 +319,7 @@ export default function MainInventoryPage({ setCurrentPage }) {
                       </td>
                       <td>
                         <span className={`status-badge ${isUrgent ? 'danger' : isWarn ? 'warning' : 'success'}`}>
-                          {isUrgent ? '🔴 FEFO 1st' : isWarn ? '🟡 ใกล้หมดอายุ' : '🟢 ปกติ'}
+                          {isUrgent ? 'FEFO 1st' : isWarn ? 'ใกล้หมดอายุ' : 'ปกติ'}
                         </span>
                       </td>
                       <td style={{ textAlign: 'center' }}>

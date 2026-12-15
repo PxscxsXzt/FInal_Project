@@ -139,7 +139,7 @@ export default function SubInventoryPage({ setCurrentPage }) {
                         </td>
                         <td>
                           <span className={`status-badge ${isUrgent ? 'danger' : isWarn ? 'warning' : 'success'}`}>
-                            {isUrgent ? '🔴 FEFO 1st' : isWarn ? '🟡 ใกล้หมดอายุ' : '🟢 ปกติ'}
+                            {isUrgent ? 'FEFO 1st' : isWarn ? 'ใกล้หมดอายุ' : 'ปกติ'}
                           </span>
                         </td>
                       </tr>
@@ -194,8 +194,8 @@ export default function SubInventoryPage({ setCurrentPage }) {
             onChange={(e) => setStatusFilter(e.target.value)}
           >
             <option value="">ทุกสถานะสต็อก</option>
-            <option value="low">⚠️ ต่ำกว่า Reorder Point</option>
-            <option value="ok">🟢 เพียงพอ</option>
+            <option value="low">ต่ำกว่า Reorder Point</option>
+            <option value="ok">เพียงพอ</option>
           </select>
         </div>
       </div>
@@ -215,7 +215,7 @@ export default function SubInventoryPage({ setCurrentPage }) {
           <div key={dept.id} className="card mb-lg" style={{ borderTop: `3px solid ${dept.color}` }}>
             <div className="card-header">
               <h3 className="card-title">
-                <span style={{ fontSize: '20px' }}>{dept.icon}</span> {dept.name} ({dept.name_en})
+                {dept.name} ({dept.name_en})
               </h3>
               <span className="tag" style={{ background: `${dept.color}20`, color: dept.color, fontWeight: '700' }}>
                 {lots.length} รายการวัคซีน
@@ -237,7 +237,7 @@ export default function SubInventoryPage({ setCurrentPage }) {
                   {(() => {
                     const rows = Object.keys(REORDER_POINTS).map(vaccId => {
                       if (vaccFilter && vaccId !== vaccFilter) return null;
-                      const vObj = VACCINES.find(v => v.id === vaccId) || {};
+                      const vObj = VACCINES.find(v => v.id === vaccId) || ({} as any);
                       const data = summary[vaccId] || { qty: 0, lots: [] };
                       const rp = REORDER_POINTS[vaccId] || 10;
                       const isLow = data.qty <= rp;
@@ -252,7 +252,7 @@ export default function SubInventoryPage({ setCurrentPage }) {
                     if (rows.length === 0) {
                       return (
                         <tr>
-                          <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)' }}>
+                          <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)' }}>
                             ไม่มีข้อมูลที่ตรงกับเงื่อนไขการกรอง
                           </td>
                         </tr>
@@ -276,9 +276,9 @@ export default function SubInventoryPage({ setCurrentPage }) {
                         <td style={{ fontFamily: 'JetBrains Mono', fontWeight: '600', color: 'var(--text-muted)' }}>{rp} {vObj.unit || 'dose'}</td>
                         <td>
                           {isLow ? (
-                            <span className="status-badge warning">⚠️ ต่ำกว่า Reorder Point</span>
+                            <span className="status-badge warning">ต่ำกว่า Reorder Point</span>
                           ) : (
-                            <span className="status-badge success">🟢 เพียงพอ</span>
+                            <span className="status-badge success">เพียงพอ</span>
                           )}
                         </td>
                         <td>

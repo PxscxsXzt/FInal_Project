@@ -202,7 +202,7 @@ export default function VaccineReceivePage({ setCurrentPage }) {
                   <div><strong>EXP:</strong> <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#DC2626' }}>{receivedResult.expDate}</span></div>
                   <div><strong>QTY:</strong> {receivedResult.qty} โดส</div>
                   <div style={{ fontSize: '10px', color: '#64748B', marginTop: '4px' }}>
-                    🧊 VCCM Cold Chain • 2-8°C
+                    VCCM Cold Chain • 2-8°C
                   </div>
                 </div>
               </div>

@@ -8,7 +8,7 @@ export default function RequisitionCreatePage({ setCurrentPage }) {
   const { currentUser } = useAuth();
 
   const currentDept = currentUser.dept === 'main' ? 'dept1' : currentUser.dept;
-  const deptObj = DEPARTMENTS.find(d => d.id === currentDept) || {};
+  const deptObj = DEPARTMENTS.find(d => d.id === currentDept) || ({} as any);
 
   const [reason, setReason] = useState('');
   const [items, setItems] = useState([{ vaccine_id: 'FLU', qty_requested: 10 }]);

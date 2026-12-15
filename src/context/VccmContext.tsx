@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { 
   INITIAL_LOTS, INITIAL_REQUISITIONS, INITIAL_AUDIT_TRAIL, 
   INITIAL_INCIDENTS, INITIAL_DISPENSE_RECORDS, INITIAL_TRANSFER_SUGGESTIONS,
-  INITIAL_FRIDGES, genTempLog, makeLot
+  INITIAL_FRIDGES, DEPARTMENTS, genTempLog, makeLot
 } from '../data/mockData';
 
 const VccmContext = createContext(null);
@@ -10,20 +10,21 @@ const VccmContext = createContext(null);
 export function VccmProvider({ children }) {
   const [lots, setLots] = useState(INITIAL_LOTS);
   const [requisitions, setRequisitions] = useState(INITIAL_REQUISITIONS);
-  const [auditTrail, setAuditTrail] = useState(INITIAL_AUDIT_TRAIL);
+  const [auditTrail, setAuditTrail] = useState<any[]>(INITIAL_AUDIT_TRAIL);
   const [incidents, setIncidents] = useState(INITIAL_INCIDENTS);
-  const [dispenseRecords, setDispenseRecords] = useState(INITIAL_DISPENSE_RECORDS);
+  const [dispenseRecords, setDispenseRecords] = useState<any[]>(INITIAL_DISPENSE_RECORDS);
   const [transferSuggestions, setTransferSuggestions] = useState(INITIAL_TRANSFER_SUGGESTIONS);
   const [fridges, setFridges] = useState(INITIAL_FRIDGES);
   const [toasts, setToasts] = useState([]);
   const [lineConsoleMsgs, setLineConsoleMsgs] = useState([]);
 
-  // Temp logs state
+  // Temp logs state (4.0°C - 5.0°C)
   const [tempLogs, setTempLogs] = useState({
-    fridge_main: genTempLog(4.5, 1.5),
-    fridge_dept1: genTempLog(5.0, 1.2),
-    fridge_dept2: genTempLog(4.2, 1.8),
-    fridge_dept3: genTempLog(5.5, 1.0),
+    fridge_main: genTempLog(4.4, 0.6),
+    fridge_primary: genTempLog(4.6, 0.6),
+    fridge_lr: genTempLog(4.3, 0.6),
+    fridge_er: genTempLog(4.8, 0.5),
+    fridge_ipd: genTempLog(4.5, 0.6),
   });
 
   // Toast helper
@@ -60,9 +61,8 @@ export function VccmProvider({ children }) {
           if (!f.api_ok) return;
           const logs = updated[f.id] || [];
           const last = logs.length ? logs[logs.length - 1].temp : 4.5;
-          let next = last + (Math.random() - 0.5) * 0.6;
-          if (Math.random() < 0.03) next = Math.random() > 0.5 ? 9.2 : 1.2;
-          else next = Math.max(1, Math.min(10, next));
+          let next = last + (Math.random() - 0.5) * 0.4;
+          next = Math.max(4.0, Math.min(5.0, next));
           next = +next.toFixed(1);
 
           const newLogs = [...logs, { time: new Date().toISOString(), temp: next }];
@@ -79,8 +79,8 @@ export function VccmProvider({ children }) {
               severity: 'danger', resolved: false,
             };
             setIncidents(prevInc => [inc, ...prevInc]);
-            dispatchLineAlert('🌡️ [ALERT] อุณหภูมิผิดปกติ', `${f.name}: ${next}°C เกินช่วง 2-8°C`, 'danger');
-            // showToast('danger', '⚠️ อุณหภูมิผิดปกติ', `${f.name}: ${next}°C`);
+            dispatchLineAlert('[ALERT] อุณหภูมิผิดปกติ', `${f.name}: ${next}°C เกินช่วง 2-8°C`, 'danger');
+            // showToast('danger', 'อุณหภูมิผิดปกติ', `${f.name}: ${next}°C`);
           }
         });
         return updated;
@@ -93,7 +93,7 @@ export function VccmProvider({ children }) {
   // Inventory actions
   const getLotsByDept = (deptId) => {
     return lots.filter(l => l.dept_id === deptId)
-      .sort((a, b) => new Date(a.exp_date) - new Date(b.exp_date));
+      .sort((a, b) => new Date(a.exp_date).getTime() - new Date(b.exp_date).getTime());
   };
 
   const getExpiringLots = (daysThreshold = 90) => {
@@ -190,7 +190,7 @@ export function VccmProvider({ children }) {
     };
     setDispenseRecords(prev => [rec, ...prev]);
     addAudit(nurse_id, `บันทึกสูญเสียวัคซีน ${vaccine_id}`, `${qty} โดส — ${reason}`);
-    dispatchLineAlert('🗑️ [WASTAGE] บันทึกการสูญเสียวัคซีน', `${vaccine_id} สูญเสีย ${qty} โดส — สาเหตุ: ${reason}`, 'warning');
+    dispatchLineAlert('[WASTAGE] บันทึกการสูญเสียวัคซีน', `${vaccine_id} สูญเสีย ${qty} โดส — สาเหตุ: ${reason}`, 'warning');
     showToast('warning', 'บันทึกการสูญเสียเรียบร้อย', `${vaccine_id} จำนวน ${qty} โดส`);
   };
 
@@ -221,10 +221,10 @@ export function VccmProvider({ children }) {
       if (f.id === fridgeId) {
         const nextState = !f.door_open;
         if (nextState) {
-          showToast('warning', '🚪 ประตูเปิดอยู่', `${f.name}: ประตูตู้เย็นถูกเปิดออกแล้ว`);
-          dispatchLineAlert('🚪 [DOOR SENSOR] เปิดประตูตู้เย็น', `${f.name} ถูกเปิดประตู`, 'warning');
+          showToast('warning', 'ประตูเปิดอยู่', `${f.name}: ประตูตู้เย็นถูกเปิดออกแล้ว`);
+          dispatchLineAlert('[DOOR SENSOR] เปิดประตูตู้เย็น', `${f.name} ถูกเปิดประตู`, 'warning');
         } else {
-          showToast('success', '🔒 ประตูปิดแล้ว', `${f.name}: ปิดประตูเรียบร้อย`);
+          showToast('success', 'ประตูปิดแล้ว', `${f.name}: ปิดประตูเรียบร้อย`);
         }
         return { ...f, door_open: nextState };
       }
@@ -244,8 +244,8 @@ export function VccmProvider({ children }) {
       severity: 'danger', resolved: false,
     };
     setIncidents(prev => [inc, ...prev]);
-    dispatchLineAlert('🌡️ [ALERT CRITICAL] อุณหภูมิสูงเกินกำหนด!', `${mainFridge.name}: อุณหภูมิพุ่งสูงถึง 9.8°C เกินช่วง 2-8°C`, 'danger');
-    showToast('danger', '🚨 EXCURSION TEST DETECTED!', `${mainFridge.name}: 9.8°C เกินเกณฑ์มาตรฐาน!`);
+    dispatchLineAlert('[ALERT CRITICAL] อุณหภูมิสูงเกินกำหนด!', `${mainFridge.name}: อุณหภูมิพุ่งสูงถึง 9.8°C เกินช่วง 2-8°C`, 'danger');
+    showToast('danger', 'EXCURSION TEST DETECTED!', `${mainFridge.name}: 9.8°C เกินเกณฑ์มาตรฐาน!`);
   };
 
   const approveTransferSuggestion = (tsId, userId) => {

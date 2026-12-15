@@ -72,7 +72,7 @@ export default function BarcodeScannerPage({ setCurrentPage }: BarcodeScannerPag
                   {dept?.name || 'ไม่ระบุแผนก'}
                 </span>
                 <span className={`status-badge ${isUrgent ? 'danger' : 'success'}`}>
-                  {isUrgent ? '🔴 ต้องรีบใช้ (FEFO 1st)' : '🟢 ปกติ'}
+                  {isUrgent ? 'ต้องรีบใช้ (FEFO 1st)' : 'ปกติ'}
                 </span>
               </div>
 
